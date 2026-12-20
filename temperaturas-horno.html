@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temperaturas de horno: °C, °F, gas mark y horno con ventilador</title>
+<meta name="description" content="Tabla y conversor de temperaturas de horno: grados Celsius, Fahrenheit, gas mark y cuánto bajar con horno con ventilador. 350 °F son 180 °C.">
+<link rel="canonical" href="https://tcsdevapps.github.io/temperaturas-horno.html">
+<link rel="icon" href="receta-a-medida-icono.png">
+<style>:root{--bg:#FAF6EE;--card:#FFFCF6;--text:#3B2F24;--muted:#6E5F4E;--accent:#8A5A2B;--line:#E9DDC7;--soft:#F3EADB}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 56px}a{color:var(--accent)}nav{font-size:.92rem;color:var(--muted)}
+h1{font-size:1.9rem;line-height:1.25;margin:14px 0 8px;color:var(--accent)}h2{font-size:1.25rem;margin:30px 0 8px}
+.lead{font-size:1.06rem}.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:14px}
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}thead th{background:var(--soft);font-weight:600}
+thead th:first-child{background:var(--soft)}tr:last-child td{border-bottom:0}td.same{color:var(--muted)}td.hi{font-weight:600}
+.cta{display:flex;gap:16px;align-items:center;background:var(--soft);border-radius:18px;padding:16px;margin-top:30px}
+.cta img{width:64px;height:64px;border-radius:16px;flex:none}.cta p{margin:0 0 8px}
+.btn{display:inline-block;padding:9px 16px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+footer{margin-top:36px;font-size:.9rem;color:var(--muted)}
+@media(max-width:520px){.cta{flex-direction:column;align-items:flex-start}h1{font-size:1.6rem}}.topcta{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:14px;padding:10px 14px;margin-top:14px}.topcta img{width:40px;height:40px;border-radius:10px;flex:none}.topcta p{margin:0;flex:1;font-size:.95rem}.topcta .btn{white-space:nowrap}
+@media(max-width:520px){.topcta{flex-wrap:wrap}.topcta .btn{width:100%;text-align:center}}.calc{background:var(--card);border:2px solid var(--accent);border-radius:20px;padding:18px 18px 16px;margin-top:18px;margin-bottom:4px}
+.calc h2{margin:0 0 4px;font-size:1.3rem;color:var(--accent)}.calc .sub{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+.calc label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.calc input,.calc select{font:inherit;font-size:1.05rem;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 10px;min-width:0}
+.calc input:focus,.calc select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.calc [hidden]{display:none!important}.crow{display:grid;grid-template-columns:110px 150px minmax(0,1fr);gap:10px;align-items:end}.crow label{min-width:0}.crow input,.crow select{width:100%}
+.cmode{display:inline-flex;background:var(--soft);border-radius:999px;padding:3px;margin-bottom:12px}
+.cmode button{font:inherit;font-size:.9rem;border:0;background:none;color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer}
+.cmode button[aria-pressed=true]{background:var(--accent);color:#fff;font-weight:600}
+.cres{font-size:1.6rem;font-weight:700;margin:14px 0 2px;color:var(--text)}.cres b{color:var(--accent)}
+.cnote{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+.pans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.pan,.pan label{min-width:0}.pan input,.pan select{width:100%}
+.pan{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
+.pan h3{margin:0 0 8px;font-size:.95rem}.pan .dims{display:flex;gap:8px;margin-top:8px}.pan .dims label{flex:1 1 0}
+.pan .x{align-self:end;padding-bottom:10px;color:var(--muted)}
+.qrow{display:flex;gap:10px;align-items:end;margin-top:12px;flex-wrap:wrap}.qrow label{width:170px}.qrow .arrow{padding-bottom:10px;color:var(--muted)}
+.qrow output{font-size:1.25rem;font-weight:700;padding-bottom:8px;color:var(--accent)}
+.ccta{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:14px;padding:10px 14px;margin-top:14px}
+.ccta p{margin:0;font-size:.95rem}.ccta .btn{white-space:nowrap}
+@media(max-width:600px){.cres{font-size:1.3rem}.qrow{flex-wrap:nowrap}.qrow label{width:auto;flex:1}.crow{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.crow .ing{grid-column:1/-1}.pans{grid-template-columns:1fr}.ccta{flex-direction:column;align-items:stretch}.ccta .btn{text-align:center}}
+.calc textarea{font:inherit;font-size:1rem;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;width:100%;min-height:170px;resize:vertical}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.cgrid label{min-width:0}.cgrid input,.cgrid select{width:100%}
+.out{font:inherit;font-size:1rem;line-height:1.75;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:170px;white-space:pre-wrap;margin:0}
+.out b{color:var(--accent)}
+.g3{grid-template-columns:150px minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:600px){.cgrid,.g3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="./">Tcs Dev</a> · <a href="adaptar-receta-raciones.html">Adaptar raciones</a> · <a href="equivalencias-moldes.html">Equivalencias de moldes</a> · <a href="tazas-a-gramos.html">Tazas a gramos</a> · <a href="temperaturas-horno.html">Temperaturas de horno</a></nav>
+<h1>Temperaturas de horno: °C, °F, gas mark y ventilador</h1>
+<p class="lead">¿Cuántos grados son 350 °F? ¿Y gas mark 4? ¿Cuánto hay que bajar si tu horno tiene ventilador? Convierte cualquier temperatura de horno al momento o búscala en la tabla.</p>
+<section class="calc" id="calculadora">
+<h2>Conversor de temperaturas de horno</h2><p class="sub">Pasa de °F a °C (o al revés) y ajusta para horno con ventilador.</p>
+<div class="cgrid g3"><label>Temperatura<input class="ht" inputmode="decimal" value="350"></label>
+<label>Está en<select class="hu"><option value="F">°F (Fahrenheit)</option><option value="C">°C (Celsius)</option><option value="G">Gas mark</option></select></label>
+<label>La receta dice<select class="hv"><option value="conv">Horno convencional</option><option value="fan">Horno con ventilador</option></select></label></div>
+<p class="cres" aria-live="polite"></p><p class="cnote hn"></p>
+<div class="ccta"><p>En la app, el conversor de horno, moldes y tazas va siempre en el bolsillo, también sin conexión.</p><a class="btn js-play" href="https://play.google.com/store/apps/details?id=com.tcsdev.recetaamedida&referrer=utm_source%3Dweb%26utm_medium%3Dcalc_horno">Hazlo en la app gratis</a></div>
+</section>
+<div class="topcta"><img src="receta-a-medida-icono.png" alt="" width="40" height="40"><p><strong>Receta a medida</strong>: la app gratis que hace estas cuentas por ti.</p><a class="btn js-play" href="https://play.google.com/store/apps/details?id=com.tcsdev.recetaamedida&referrer=utm_source%3Dweb%26utm_medium%3Dhorno_arriba">Descargar gratis</a></div>
+<h2>Tabla de temperaturas de horno</h2>
+<div class="tbl"><table><thead><tr><th>Horno</th><th>Convencional</th><th>Con ventilador</th><th>Fahrenheit</th><th>Gas mark</th></tr></thead><tbody><tr><td>Muy suave</td><td class=hi>110 °C</td><td>90 °C</td><td>225 °F</td><td>¼</td></tr><tr><td>Muy suave</td><td class=hi>120 °C</td><td>100 °C</td><td>250 °F</td><td>½</td></tr><tr><td>Suave</td><td class=hi>140 °C</td><td>120 °C</td><td>275 °F</td><td>1</td></tr><tr><td>Suave</td><td class=hi>150 °C</td><td>130 °C</td><td>300 °F</td><td>2</td></tr><tr><td>Moderado</td><td class=hi>170 °C</td><td>150 °C</td><td>325 °F</td><td>3</td></tr><tr><td>Moderado</td><td class=hi>180 °C</td><td>160 °C</td><td>350 °F</td><td>4</td></tr><tr><td>Moderado-fuerte</td><td class=hi>190 °C</td><td>170 °C</td><td>375 °F</td><td>5</td></tr><tr><td>Fuerte</td><td class=hi>200 °C</td><td>180 °C</td><td>400 °F</td><td>6</td></tr><tr><td>Fuerte</td><td class=hi>220 °C</td><td>200 °C</td><td>425 °F</td><td>7</td></tr><tr><td>Muy fuerte</td><td class=hi>230 °C</td><td>210 °C</td><td>450 °F</td><td>8</td></tr><tr><td>Muy fuerte</td><td class=hi>240 °C</td><td>220 °C</td><td>475 °F</td><td>9</td></tr></tbody></table></div>
+<h2>Horno con ventilador: 20 °C menos</h2>
+<p>El aire caliente que mueve el ventilador cuece más rápido. Si la receta está pensada para horno convencional (arriba y abajo) y el tuyo tiene ventilador, baja unos <strong>20 °C</strong> y vigila el final de la cocción. Si la receta ya habla de «horno con ventilador», no hace falta tocar nada.</p>
+<h2>Consejos</h2>
+<ul>
+<li><strong>Precalienta siempre</strong> 10–15 minutos antes, sobre todo en bizcochos y panes.</li>
+<li><strong>Cada horno es un mundo:</strong> muchos calientan 10–20 °C más o menos de lo que marcan. Un termómetro de horno barato sale de dudas.</li>
+<li><strong>Recetas americanas:</strong> 350 °F son 175–180 °C; es la temperatura de la mayoría de bizcochos y galletas.</li>
+<li>¿La receta también viene en tazas? Pásala con la tabla de <a href="tazas-a-gramos.html">tazas a gramos</a>.</li>
+</ul>
+<div class="cta"><img src="receta-a-medida-icono.png" alt="Icono de Receta a medida"><div>
+<p><strong>¿Prefieres no hacer cuentas?</strong> Con <strong>Receta a medida</strong> pegas la receta, la fotografías (la IA la lee, incluso escrita a mano) o compartes su enlace, y la adaptas a tus raciones o a tu molde.</p>
+<a class="btn js-play" href="https://play.google.com/store/apps/details?id=com.tcsdev.recetaamedida&referrer=utm_source%3Dweb%26utm_medium%3Dhorno">Descargar gratis en Google Play</a></div></div>
+<footer>Tcs Dev · <a href="receta-a-medida-privacidad.html">Política de privacidad</a> · <a href="mailto:tcsdev.apps@gmail.com">tcsdev.apps@gmail.com</a></footer>
+</main>
+<script>(function(){try{if(new URLSearchParams(location.search).get("utm_source")!=="pinterest")return;document.querySelectorAll("a.js-play").forEach(function(a){a.href=a.href.replace("utm_source%3Dweb","utm_source%3Dpinterest_web");});}catch(e){}})();</script>
+<script>
+(function(){
+function num(s){s=String(s||"").trim().replace(/½/g," 1/2").replace(/¼/g," 1/4").replace(/¾/g," 3/4").replace(/⅓/g," 1/3").replace(/⅔/g," 2/3").replace(",",".");
+ if(!s)return NaN;var t=0,ok=false;s.split(/\s+/).forEach(function(p){if(!p)return;var f=p.split("/");var v=f.length==2?parseFloat(f[0])/parseFloat(f[1]):parseFloat(p);if(isNaN(v))t=NaN;else{t+=v;ok=true}});return ok?t:NaN}
+function fmt(v,d){if(d==null)d=v<10?1:0;var s=(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(d>0)s=s.replace(/\.?0+$/,"");return s.replace(".",",")}
+var FR=[[0,""],[1/4,"¼"],[1/3,"⅓"],[1/2,"½"],[2/3,"⅔"],[3/4,"¾"],[1,""]];
+function frac(x){var w=Math.floor(x),r=x-w,b=FR[0],e=9;FR.forEach(function(f){var d=Math.abs(r-f[0]);if(d<e){e=d;b=f}});if(b[0]==1){w++;b=FR[0]}return (w?w+(b[1]?" ":""):"")+(b[1]||(w?"":"0"))}
+var R=document.querySelector(".ra");
+if(R){var rb=document.querySelector(".rb"),res=document.querySelector(".cres"),ri=document.querySelector(".ri"),ro=document.querySelector(".ro");
+ var QRE=/^(\s*)(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?|[½¼¾⅓⅔])(\s*)(.*)$/;
+ function line(l,f){var m=l.match(QRE);if(!m)return l;var q=num(m[2]);if(!(q>0))return l;var rest=m[4],low=rest.toLowerCase();
+  if(/^(pizca|pizcas|chorrito|chorritos|puñado|puñados)\b/.test(low)||/al gusto/.test(low))return l;
+  var v=q*f,txt;
+  if(/^(huevos?|yemas?|claras?)\b/.test(low)||/^(dientes?|latas?|sobres?)\b/.test(low)){var r=Math.max(1,Math.round(v));txt=String(r);if(Math.abs(v-r)>0.2)rest+=" (≈"+fmt(v,1)+")";
+   if(r>1)rest=rest.replace(/^huevo\b/,"huevos").replace(/^yema\b/,"yemas").replace(/^clara\b/,"claras").replace(/^diente\b/,"dientes").replace(/^lata\b/,"latas").replace(/^sobre\b/,"sobres");
+   else rest=rest.replace(/^huevos\b/,"huevo").replace(/^yemas\b/,"yema").replace(/^claras\b/,"clara");}
+  else if(/^(tazas?|cucharadas?|cucharaditas?|cdas?|cdtas?|vasos?)\b/.test(low)){txt=frac(v);var pl=v>1.06;
+   rest=pl?rest.replace(/^(taza|cucharada|cucharadita|vaso)\b/,"$1s"):rest.replace(/^(taza|cucharada|cucharadita|vaso)s\b/,"$1")}
+  else if(/^(g|gr|ml)\b/.test(low)&&v>=1000&&/^(g|gr)\b/.test(low)){txt=fmt(v/1000,2);rest=rest.replace(/^(g|gr)\b/,"kg")}
+  else if(/^(g|gr|ml)\b/.test(low)){txt=fmt(v>=50?Math.round(v/5)*5:v,v<10?1:0)}
+  else txt=fmt(v,v<10?1:0);
+  return m[1]+"<b>"+txt+"</b>"+m[3]+rest}
+ function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+ function run(){var a=num(R.value),b=num(rb.value);if(!(a>0&&b>0)){res.textContent="Escribe las dos raciones, por ejemplo 4 y 6.";ro.textContent="";return}
+  var f=b/a;res.innerHTML="Multiplica cada ingrediente por <b>×"+fmt(f,2)+"</b>";
+  ro.innerHTML=ri.value.split("\n").map(function(l){return line(esc(l),f)}).join("\n")}
+ [R,rb,ri].forEach(function(e){e.addEventListener("input",run)});run()}
+var H=document.querySelector(".ht");
+if(H){var hu=document.querySelector(".hu"),hv=document.querySelector(".hv"),res2=document.querySelector(".cres"),hn=document.querySelector(".hn");
+ var GAS={"0.25":110,"0.5":120,"1":140,"2":150,"3":170,"4":180,"5":190,"6":200,"7":220,"8":230,"9":240};
+ function r5(c){return Math.round(c/5)*5}
+ function gasOf(c){var best=null,e=1e9;for(var k in GAS){var d=Math.abs(GAS[k]-c);if(d<e){e=d;best=k}}return e<=12?best.replace("0.25","¼").replace("0.5","½"):null}
+ function run2(){var t=num(H.value),u=hu.value;if(!(t>0)){res2.textContent="Escribe una temperatura, por ejemplo 350.";hn.textContent="";return}
+  var c=u=="F"?(t-32)*5/9:u=="G"?GAS[String(t)]:t;if(!c){res2.textContent="Gas mark va de ¼ a 9.";hn.textContent="";return}
+  var conv=hv.value=="fan"?c+20:c,fan=conv-20,f=conv*9/5+32,g=gasOf(conv);
+  res2.innerHTML="Horno convencional: <b>"+r5(conv)+" °C</b> · con ventilador: <b>"+r5(fan)+" °C</b>";
+  hn.textContent=(u=="F"?fmt(t,0)+" °F son "+fmt(c,0)+" °C exactos (los hornos van de 5 en 5)":"Equivale a "+Math.round(f/25)*25+" °F")+(g?" · gas mark "+g:"")}
+ [H,hu,hv].forEach(function(e){e.addEventListener("input",run2);e.addEventListener("change",run2)});
+ hu.addEventListener("change",function(){H.value=hu.value=="F"?"350":hu.value=="G"?"4":"180";run2()});run2()}
+})();
+</script>
+</body>
+</html>
