@@ -5,70 +5,256 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tcs Dev · Apps para Android</title>
-<meta name="description" content="Tcs Dev: apps sencillas y útiles para Android. Receta a medida (Recipe Tailor), Cuadernillos Express (fichas infantiles para imprimir), equivalencias de moldes, tazas a gramos, raciones y temperaturas de horno.">
+<meta name="description" content="Tcs Dev: apps sencillas y útiles para Android. Receta a medida (Recipe Tailor), Cuadernillos Express (fichas infantiles para imprimir), Tanda (tiro con arco), equivalencias de moldes, tazas a gramos, raciones y temperaturas de horno.">
 <link rel="canonical" href="https://tcsdevapps.github.io/">
 <link rel="icon" href="receta-a-medida-icono.png">
+<meta property="og:title" content="Tcs Dev · Apps para Android">
+<meta property="og:description" content="Apps pequeñas que resuelven una cosa y la resuelven bien.">
+<meta property="og:url" content="https://tcsdevapps.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#FAF6EE; --card:#FFFCF6; --text:#3B2F24; --muted:#6E5F4E; --accent:#8A5A2B; --line:#E9DDC7; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width:760px; margin:0 auto; padding:40px 20px 56px; }
-  h1 { font-size:2rem; margin:0; color:var(--accent); }
-  .muted { color:var(--muted); }
-  .app { display:flex; gap:18px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; margin-top:28px; }
-  .app img { width:84px; height:84px; border-radius:20px; flex:none; }
-  .app h2 { margin:0 0 4px; font-size:1.25rem; }
-  .app p { margin:6px 0; }
-  a { color:var(--accent); }
-  .btn { display:inline-block; margin-top:8px; padding:9px 16px; border-radius:999px; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; }
-  .links { font-size:.95rem; }
-  footer { margin-top:36px; font-size:.9rem; }
-  @media (max-width:480px) { .app { flex-direction:column; } }
+  :root{
+    --niebla:#EEF1F4; --papel:#FFFFFF; --tinta:#17202E; --pizarra:#556070; --linea:#D6DCE3;
+    --azul:#2F5BEA; --azul-osc:#1E44C2;
+    --receta:#F6E4D2; --receta-t:#9A4B12;
+    --fichas:#DDEFE1; --fichas-t:#1F6B39;
+    --tanda:#FBE3DE; --tanda-t:#A8321F;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--niebla);color:var(--tinta);font:17px/1.6 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--azul)}
+  a:focus-visible,.btn:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 22px}
+
+  /* Cabecera */
+  header{padding:22px 0}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta);font:800 1.25rem/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+  .marca i{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--tinta);color:#fff;font-style:normal;font-size:.95rem}
+  header nav{display:flex;gap:20px;font-size:.98rem}
+  header nav a{color:var(--pizarra);text-decoration:none}
+  header nav a:hover{color:var(--tinta);text-decoration:underline}
+
+  /* Portada */
+  .hero{padding-block:48px 56px;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:30px}
+  .hero .iconos{display:grid;grid-template-columns:repeat(2,128px);gap:18px;justify-content:center;margin:0}
+  .hero .iconos a{width:128px;height:128px;border-radius:34px}
+  .hero .iconos a:nth-child(1){transform:rotate(-6deg)}
+  .hero .iconos a:nth-child(2){transform:rotate(5deg) translateY(36px)}
+  .hero .iconos a:nth-child(3){transform:rotate(3deg) translateX(73px)}
+  .hero .iconos a:hover{transform:none}
+  .hero h1{font:800 clamp(2.6rem,7.4vw,5.2rem)/.98 "Bricolage Grotesque",sans-serif;letter-spacing:-.035em;margin:0;max-width:13ch}
+  .hero p{max-width:52ch;font-size:1.15rem;color:var(--pizarra);margin:24px 0 0}
+  .hero .en{font-size:.98rem;margin-top:10px}
+  .iconos a{display:block;overflow:hidden;box-shadow:0 1px 0 var(--linea),0 10px 24px -14px rgba(23,32,46,.45);transition:transform .2s}
+  .iconos a:hover{transform:translateY(-3px)}
+  .iconos img,.iconos svg{width:100%;height:100%;display:block}
+  @media (prefers-reduced-motion:reduce){.iconos a{transition:none}.iconos a:hover{transform:none}}
+
+  /* Apps */
+  h2.sec{font:700 1.7rem/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:0 0 20px}
+  .apps{padding-block:8px 40px}
+  .app{display:grid;grid-template-columns:120px 1fr;gap:26px;background:var(--papel);border-radius:28px;padding:28px;margin-bottom:18px;border:1px solid var(--linea)}
+  .app .ico{width:120px;height:120px;border-radius:30px;overflow:hidden;background:var(--tono)}
+  .app .ico img,.app .ico svg{width:100%;height:100%;display:block}
+  .app h3{font:700 1.6rem/1.15 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:0}
+  .app .sub{color:var(--pizarra);margin:2px 0 12px;font-size:.98rem}
+  .app p{margin:0 0 10px;max-width:62ch}
+  .app .en{color:var(--pizarra);font-size:.95rem}
+  .etiqueta{display:inline-block;background:var(--tono);color:var(--tono-t);font-weight:700;font-size:.85rem;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  .acciones{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:16px}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--tinta);color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:14px}
+  .btn:hover{background:#2A3548}
+  .btn svg{width:18px;height:18px}
+  .legal{font-size:.92rem}
+  .legal a{color:var(--pizarra)}
+  .receta{--tono:var(--receta);--tono-t:var(--receta-t)}
+  .fichas{--tono:var(--fichas);--tono-t:var(--fichas-t)}
+  .tanda{--tono:var(--tanda);--tono-t:var(--tanda-t)}
+
+  /* Cocina */
+  .cocina{padding-block:24px 48px}
+  .cocina > p{color:var(--pizarra);margin:-10px 0 20px;max-width:60ch}
+  .tablas{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .tabla{display:block;text-decoration:none;color:var(--tinta);background:var(--receta);border-radius:24px;padding:24px 24px 22px}
+  .tabla strong{display:block;font:700 1.35rem/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;margin-bottom:6px}
+  .tabla span{color:#5B4636}
+  .tabla:hover strong{text-decoration:underline}
+  .tabla .ej{display:block;font:800 1.7rem/1.1 "Bricolage Grotesque",sans-serif;color:var(--receta-t);margin-bottom:14px;letter-spacing:-.03em}
+  .recetas{padding-block:0 48px}
+  .platos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .platos a{display:block;height:100%;text-decoration:none;color:var(--tinta);background:var(--papel);border:1px solid var(--linea);border-radius:24px;padding:20px 24px}
+  .platos strong{display:block;font:700 1.2rem/1.25 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;margin-bottom:4px}
+  .platos span{color:var(--pizarra);font-size:.98rem}
+  .platos a:hover strong{text-decoration:underline}
+  .cocina .en{margin-top:16px;font-size:.95rem;color:var(--pizarra)}
+
+  /* Pie */
+  footer{background:var(--tinta);color:#C9D1DC;padding:44px 0 52px;margin-top:20px;font-size:.96rem}
+  footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+  footer h4{color:#fff;font:700 1.05rem "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+  footer a{color:#fff}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer li{margin:4px 0}
+  footer p{margin:0 0 6px}
+
+  @media (max-width:720px){
+    header nav{display:none}
+    .hero{padding-block:28px 40px;grid-template-columns:1fr}
+    .hero .iconos{display:flex;justify-content:flex-start;gap:14px}
+    .hero .iconos a,.hero .iconos a:nth-child(n){width:64px;height:64px;border-radius:18px;transform:none}
+    .app{grid-template-columns:1fr;gap:16px;padding:22px}
+    .app .ico{width:88px;height:88px;border-radius:22px}
+    .tablas,.platos{grid-template-columns:1fr}
+    footer .wrap{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
+
+<header>
+  <div class="wrap">
+    <a class="marca" href="./"><i>tcs</i>Tcs Dev</a>
+    <nav aria-label="Secciones">
+      <a href="#apps">Apps</a>
+      <a href="#cocina">Herramientas de cocina</a>
+      <a href="#recetas">Recetas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
 <main>
-  <h1>Tcs Dev</h1>
-  <p class="muted">Apps sencillas y útiles para Android · Simple, useful Android apps</p>
-
-  <div class="app">
-    <img src="receta-a-medida-icono.png" alt="Icono de Receta a medida">
+  <section class="hero wrap">
     <div>
-      <h2>Receta a medida <span class="muted">· Recipe Tailor</span></h2>
-      <p>Guarda recetas de cualquier sitio: pégalas, compártelas desde una web, YouTube, TikTok o Instagram, o hazles una foto y <strong>la IA las lee por ti</strong>, incluso escritas a mano. Después adapta las cantidades a tus raciones o a tu molde y saca la lista de la compra ya sumada. Conversor de medidas, horno y levaduras incluido.</p>
-      <p class="muted">Save recipes from links, text or photos (AI reads them, even handwritten), scale them to any servings or pan size and get your shopping list.</p>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.tcsdev.recetaamedida&amp;referrer=utm_source%3Dweb%26utm_medium%3Dinicio">Google Play</a>
-      <p class="links">
-        <a href="receta-a-medida-privacidad.html">Política de privacidad</a> ·
-        <a href="recipe-tailor-privacy.html">Privacy policy</a>
-      </p>
+    <h1>Apps pequeñas para cosas de casa.</h1>
+    <p>Cada app resuelve una cosa concreta: adaptar una receta, imprimir fichas para los peques, apuntar una tirada con arco. Las hace una sola persona en Tres Cantos (Madrid).</p>
+    <p class="en" lang="en">Small Android apps that each do one job well.</p>
     </div>
-  </div>
-
-  <div class="app">
-    <img src="cuadernillos-express-icono.png" alt="Icono de Cuadernillos Express">
-    <div>
-      <h2>Cuadernillos Express <span class="muted">· fichas para imprimir</span></h2>
-      <p>Fichas infantiles para imprimir de 3 a 8 años, siempre nuevas: laberintos, trazos, letras, números, sumas, sopas de letras, sudokus, relojes y más. Crea un cuadernillo completo en segundos, con soluciones.</p>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.tcsdev.fichas&amp;referrer=utm_source%3Dweb%26utm_medium%3Dinicio">Google Play</a>
-      <p class="links">
-        <a href="cuadernillos-express-privacidad.html">Política de privacidad</a>
-      </p>
+    <div class="iconos" aria-label="Ir a cada app">
+      <a href="#receta" aria-label="Receta a medida"><img src="receta-a-medida-icono.png" alt=""></a>
+      <a href="#cuadernillos" aria-label="Cuadernillos Express"><img src="cuadernillos-express-icono.png" alt=""></a>
+      <a href="#tanda" aria-label="Tanda: Tiro con arco"><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" fill="#FBE3DE"/><circle cx="36" cy="36" r="24" fill="#fff" stroke="#A8321F" stroke-width="3"/><circle cx="36" cy="36" r="16" fill="#E8563F"/><circle cx="36" cy="36" r="8" fill="#F5C542"/></svg></a>
     </div>
-  </div>
+  </section>
 
-  <h2 style="margin-top:32px;font-size:1.2rem">Herramientas de cocina · Kitchen charts</h2>
-  <div class="app" style="display:block">
-    <p><a href="equivalencias-moldes.html"><strong>Equivalencias de moldes</strong></a> · cómo adaptar una receta a otro molde (redondo, cuadrado o rectangular).</p>
-    <p><a href="tazas-a-gramos.html"><strong>Tazas a gramos</strong></a> · cuántos gramos son una taza de harina, azúcar, mantequilla y más.</p>
-    <p><a href="adaptar-receta-raciones.html"><strong>Adaptar una receta a otras raciones</strong></a> · calculadora: pega los ingredientes y te los devuelve ajustados.</p>
-    <p><a href="temperaturas-horno.html"><strong>Temperaturas de horno</strong></a> · °C, °F, gas mark y cuánto bajar con ventilador.</p>
-    <p class="muted"><a href="cake-pan-conversion.html">Cake pan conversion chart</a> · <a href="cups-to-grams.html">Cups to grams chart</a></p>
-  </div>
+  <section class="apps wrap" id="apps">
+    <h2 class="sec">Las apps</h2>
 
-  <footer class="muted">
-    Contacto · Contact: <a href="mailto:tcsdev.apps@gmail.com">tcsdev.apps@gmail.com</a><br>
-    Tcs Dev · Tres Cantos (Madrid), España
-  </footer>
+    <article class="app receta" id="receta">
+      <div class="ico"><img src="receta-a-medida-icono.png" alt="Icono de Receta a medida"></div>
+      <div>
+        <h3>Receta a medida</h3>
+        <p class="sub" lang="en">Recipe Tailor</p>
+        <p>Pega o fotografía una receta y adapta las cantidades a las raciones o al molde que tengas. Trae conversor de medidas, horno y levaduras.</p>
+        <p class="en" lang="en">Paste or snap a recipe and scale it to any number of servings or pan size.</p>
+        <div class="acciones">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.tcsdev.recetaamedida&amp;referrer=utm_source%3Dweb%26utm_medium%3Dinicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3.5v17l9.2-8.5L4 3.5Zm10.6 9.8 2.4 2.2-10.2 5.8 7.8-8Zm0-2.6L6.8 2.7 17 8.5l-2.4 2.2Zm3.7.3L21 12.5l-3 1.6-2.6-2.4 2.9-1.7Z"/></svg>Descargar en Google Play</a>
+          <span class="legal"><a href="receta-a-medida-privacidad.html">Privacidad</a> · <a href="receta-a-medida-condiciones.html">Condiciones</a> · <a href="recipe-tailor-privacy.html" lang="en">Privacy</a> · <a href="recipe-tailor-terms.html" lang="en">Terms</a></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="app fichas" id="cuadernillos">
+      <div class="ico"><img src="cuadernillos-express-icono.png" alt="Icono de Cuadernillos Express"></div>
+      <div>
+        <h3>Cuadernillos Express</h3>
+        <p class="sub">Fichas infantiles para imprimir · 3 a 8 años</p>
+        <p>Laberintos, trazos, letras, números, sumas, sopas de letras, sudokus, relojes y más. Cada ficha sale nueva, y en segundos tienes un cuadernillo completo con sus soluciones.</p>
+        <div class="acciones">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.tcsdev.fichas&amp;referrer=utm_source%3Dweb%26utm_medium%3Dinicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3.5v17l9.2-8.5L4 3.5Zm10.6 9.8 2.4 2.2-10.2 5.8 7.8-8Zm0-2.6L6.8 2.7 17 8.5l-2.4 2.2Zm3.7.3L21 12.5l-3 1.6-2.6-2.4 2.9-1.7Z"/></svg>Descargar en Google Play</a>
+          <span class="legal"><a href="cuadernillos-express-privacidad.html">Privacidad</a> · <a href="cuadernillos-express-condiciones.html">Condiciones</a></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="app tanda" id="tanda">
+      <div class="ico"><svg viewBox="0 0 72 72" role="img" aria-label="Diana de Tanda"><rect width="72" height="72" fill="#FBE3DE"/><circle cx="36" cy="36" r="24" fill="#fff" stroke="#A8321F" stroke-width="3"/><circle cx="36" cy="36" r="16" fill="#E8563F"/><circle cx="36" cy="36" r="8" fill="#F5C542"/></svg></div>
+      <div>
+        <span class="etiqueta">Muy pronto en Google Play</span>
+        <h3>Tanda: Tiro con arco</h3>
+        <p class="sub" lang="en">Archery Score</p>
+        <p>Apunta cada flecha tocando la diana, con tandas, distancia, tipo de tiro y arco. Al terminar ves el resumen, tu progreso y la hoja de puntuación en PDF.</p>
+        <p class="en" lang="en">Score every arrow on the target, track your progress and share your scorecard.</p>
+        <div class="acciones">
+          <span class="legal"><a href="tanda-privacidad.html">Privacidad · Privacy</a> · <a href="tanda-condiciones.html">Condiciones · Terms</a></span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="cocina wrap" id="cocina">
+    <h2 class="sec">Herramientas de cocina</h2>
+    <p>Para cuando una receta viene en tazas, pide otro molde o sois más a la mesa.</p>
+    <div class="tablas">
+      <a class="tabla" href="tazas-a-gramos.html">
+        <span class="ej">1 taza de harina ≈ 127 g</span>
+        <strong>Tazas a gramos</strong>
+        <span>Harina, azúcar, mantequilla y 30 ingredientes más, también en cucharadas y cucharaditas.</span>
+      </a>
+      <a class="tabla" href="equivalencias-moldes.html">
+        <span class="ej">Ø 20 → 24 cm: × 1,44</span>
+        <strong>Equivalencias de moldes</strong>
+        <span>Cuánto multiplicar una receta al pasar a un molde redondo, cuadrado o rectangular de otro tamaño.</span>
+      </a>
+      <a class="tabla" href="adaptar-receta-raciones.html">
+        <span class="ej">De 4 a 6 raciones: × 1,5</span>
+        <strong>Adaptar una receta a otras raciones</strong>
+        <span>Calculadora: pega los ingredientes y te los devuelve con las cantidades ajustadas.</span>
+      </a>
+      <a class="tabla" href="temperaturas-horno.html">
+        <span class="ej">350 °F ≈ 180 °C</span>
+        <strong>Temperaturas de horno</strong>
+        <span>Conversor y tabla de °C, °F y gas mark, y cuánto bajar con ventilador.</span>
+      </a>
+    </div>
+    <p class="en" lang="en">In English: <a href="cups-to-grams.html">Cups to grams chart</a> · <a href="cake-pan-conversion.html">Cake pan conversion chart</a></p>
+  </section>
+
+  <section class="recetas wrap" id="recetas">
+    <h2 class="sec">Recetas</h2>
+    <ul class="platos">
+      <li><a href="receta-bizcocho-de-yogur.html"><strong>Bizcocho de yogur</strong><span>8 raciones · 50 min</span></a></li>
+      <li><a href="receta-tortilla-de-patatas.html"><strong>Tortilla de patatas con cebolla</strong><span>4 raciones · 1 h</span></a></li>
+      <li lang="en"><a href="recipe-banana-bread.html"><strong>Easy Banana Bread</strong><span>8 servings · 1 h 5 min</span></a></li>
+      <li lang="en"><a href="recipe-chocolate-chip-cookies.html"><strong>Chewy Chocolate Chip Cookies</strong><span>24 servings · 25 min</span></a></li>
+    </ul>
+  </section>
 </main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div>
+      <h4>Tcs Dev</h4>
+      <p>Tres Cantos (Madrid), España</p>
+      <p><a href="mailto:tcsdev.apps@gmail.com">tcsdev.apps@gmail.com</a></p>
+    </div>
+    <div>
+      <h4>Apps</h4>
+      <ul>
+        <li><a href="#receta">Receta a medida</a></li>
+        <li><a href="#cuadernillos">Cuadernillos Express</a></li>
+        <li><a href="#tanda">Tanda: Tiro con arco</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Cocina</h4>
+      <ul>
+        <li><a href="tazas-a-gramos.html">Tazas a gramos</a></li>
+        <li><a href="equivalencias-moldes.html">Equivalencias de moldes</a></li>
+        <li><a href="adaptar-receta-raciones.html">Adaptar raciones</a></li>
+        <li><a href="temperaturas-horno.html">Temperaturas de horno</a></li>
+        <li><a href="#recetas">Recetas</a></li>
+        <li><a href="cups-to-grams.html" lang="en">Cups to grams</a></li>
+        <li><a href="cake-pan-conversion.html" lang="en">Cake pan conversion</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
